@@ -1,0 +1,32 @@
+<h1 class="mb-12">{{ isEditing ? "Редактировать" : "Добавить" }}</h1>
+
+<form [formGroup]="form">
+  <app-input formControlName="name" placeholder="Введите имя" class="mb-12" />
+  <app-input
+    formControlName="email"
+    placeholder="Введите email"
+    class="mb-12"
+  />
+  <app-input
+    formControlName="age"
+    type="number"
+    inputMode="decimal"
+    placeholder="Возраст"
+    class="mb-12"
+  />
+  <app-select formControlName="role" placeholder="Выберите роль">
+    <app-select-option [value]="UserRole.Admin">Admin</app-select-option>
+    <app-select-option [value]="UserRole.Manager">Manager</app-select-option>
+    <app-select-option [value]="UserRole.User">User</app-select-option>
+  </app-select>
+</form>
+
+<div class="flex-container justify-between mt-12">
+  <app-button
+    class="flex-1 mr-8"
+    [disabled]="formInvalid()"
+    (click)="saveChanges()"
+    >Сохранить</app-button
+  >
+  <app-button class="flex-1 ml-8" (click)="closeModal()">Отменить</app-button>
+</div>

@@ -1,0 +1,59 @@
+:host {
+  display: block;
+  position: relative;
+  font-size: 1rem;
+  color: #333;
+}
+
+.select {
+  padding: 0.6em 1em;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &._has-value .placeholder {
+    font-size: 0.8rem;
+    display: none;
+  }
+}
+
+.placeholder {
+  color: #929292;
+}
+
+.error {
+  font-size: 0.8rem;
+  color: tomato;
+  margin-left: 0.6rem;
+  margin-top: 2px;
+}
+
+.option-list {
+  position: absolute;
+  width: 100%;
+  z-index: 1;
+  padding: 0.2em 0.2em;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fff;
+  margin-top: 4px;
+}
+
+.option {
+  color: #333;
+  background-color: #fff;
+  cursor: pointer;
+  padding: 0.6em 1em;
+  border-radius: 8px;
+}
+
+.option:hover {
+  background-color: #f1f5ff;
+}
+
+.option._selected {
+  background-color: #007bff;
+  color: #fff;
+}

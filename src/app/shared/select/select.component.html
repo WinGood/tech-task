@@ -1,0 +1,24 @@
+<div [class._has-value]="value()" (click)="expandOptions()" class="select">
+  <div class="placeholder">
+    {{ placeholder() }}
+  </div>
+  <div class="value">
+    {{ selectedOption()?.label }}
+  </div>
+</div>
+
+@if(displayErrors) { @for(error of errorKeys; track $index) {
+<p class="error">{{ error }}</p>
+} } @if (expanded()) {
+<div class="option-list">
+  @for(option of options(); track option.value()) {
+  <div
+    class="option"
+    [class._selected]="option.value() === value()"
+    (click)="selectOption(option)"
+  >
+    {{ option.label }}
+  </div>
+  }
+</div>
+}

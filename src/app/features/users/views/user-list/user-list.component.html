@@ -1,0 +1,40 @@
+<app-button (click)="addUser()" class="mb-12"> Добавить </app-button>
+
+<form [formGroup]="filters" class="flex-container justify-between mb-12">
+  <app-input
+    formControlName="name"
+    placeholder="Поиск по имени"
+    class="flex-1 mr-8"
+  />
+  <app-select formControlName="role" placeholder="Роль" class="flex-1 ml-8">
+    <app-select-option [value]="UserRole.Admin">Admin</app-select-option>
+    <app-select-option [value]="UserRole.Manager">Manager</app-select-option>
+    <app-select-option [value]="UserRole.User">User</app-select-option>
+  </app-select>
+</form>
+
+@for(user of users(); track user.id) { @if($last) {
+<app-user-card [user]="user">
+  <ng-template>
+    <div class="user-card">
+      <div class="bar"></div>
+      <div class="content">
+        <div>
+          <p class="mb-4 name">
+            {{ user.name }} <span class="hint-color">({{ user.email }})</span>
+          </p>
+          <p class="hint-color text-sm">
+            {{ user.role }}, Возраст: {{ user.age }}
+            {{ user.age | appPluralize : ["Год", "Года", "Лет"] }}
+          </p>
+        </div>
+        <app-button (click)="editUser(user)"> Редактировать </app-button>
+      </div>
+    </div>
+  </ng-template>
+</app-user-card>
+} @else {
+<app-user-card [user]="user" class="mb-8">
+  <app-button (click)="editUser(user)"> Редактировать </app-button>
+</app-user-card>
+} }

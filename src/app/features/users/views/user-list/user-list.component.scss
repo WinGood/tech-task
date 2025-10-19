@@ -1,0 +1,40 @@
+:host {
+  display: block;
+  padding: 1rem;
+}
+
+:host {
+  display: block;
+}
+
+.user-card {
+  border: 1px solid #ddeebe;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s, transform 0.1s;
+  overflow: hidden;
+}
+
+.user-card .content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.2rem;
+}
+
+.user-card .bar {
+  height: 6px;
+  background: linear-gradient(90deg, #6b73ff, #000dff);
+}
+
+.user-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.user-card .name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #222;
+}

@@ -1,0 +1,12 @@
+<input
+  #ref
+  [disabled]="disabled()"
+  [placeholder]="placeholder()"
+  [type]="type()"
+  [inputMode]="inputMode()"
+  [(ngModel)]="value"
+  [class._invalid]="displayErrors"
+/>
+@if(displayErrors) { @for(error of errorKeys; track $index) {
+<p class="error">{{ error }}</p>
+} }

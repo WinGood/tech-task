@@ -1,0 +1,21 @@
+@let userData = user();
+
+<ng-container
+  *ngTemplateOutlet="templateRef() || defaultTemplate"
+></ng-container>
+
+<ng-template #defaultTemplate>
+  <div class="user-card">
+    <div>
+      <p class="mb-4 name">
+        {{ userData.name }}
+        <span class="hint-color">({{ userData.email }})</span>
+      </p>
+      <p class="hint-color text-sm">
+        {{ userData.role }}, Возраст: {{ userData.age }}
+        {{ userData.age | appPluralize : ["Год", "Года", "Лет"] }}
+      </p>
+    </div>
+    <ng-content></ng-content>
+  </div>
+</ng-template>

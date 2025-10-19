@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 0.6em 1em;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #333;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:hover {
+  border-color: #007bff;
+}
+
+input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+input::placeholder {
+  color: #aaa;
+}
+
+input._invalid {
+  border-color: tomato;
+}
+
+label {
+  color: #444;
+  margin-bottom: 4px;
+  display: block;
+  font-weight: 500;
+}
+
+.error {
+  font-size: 0.8rem;
+  color: tomato;
+  margin-left: 0.6rem;
+  margin-top: 2px;
+}
